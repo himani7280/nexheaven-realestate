@@ -10,6 +10,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(NAVBAR.homeHref);
+  const isContactActive = active === NAV_CTA.href;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -24,7 +25,7 @@ export function Navbar() {
       (entries) =>
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setActive(entry.target.id === contactId ? NAVBAR.homeHref : `#${entry.target.id}`);
+            setActive(`#${entry.target.id}`);
           }
         }),
       { rootMargin: "-45% 0px -50% 0px" },
@@ -73,9 +74,20 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a href={NAV_CTA.href} onClick={() => setActive(NAVBAR.homeHref)} className="group hidden h-[46px] items-center gap-2.5 rounded-lg bg-[#c0925f] px-6 text-[16px] font-semibold text-white shadow-[0_10px_20px_-10px_rgba(169,122,73,0.9)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#a97a49] sm:inline-flex">
-            <PhoneFilledIcon size={18} className="transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
-            {NAV_CTA.label}
+          <a
+            href={NAV_CTA.href}
+            onClick={() => setActive(NAV_CTA.href)}
+            className={`group relative hidden h-[46px] items-center gap-2.5 rounded-lg px-6 text-[16px] font-semibold text-white transition duration-300 hover:-translate-y-0.5 sm:inline-flex ${
+              isContactActive
+                ? "bg-[#6b1b35] shadow-[0_8px_18px_-8px_rgba(107,27,53,0.7)] hover:bg-[#561529]"
+                : "bg-[#c0925f] shadow-[0_10px_20px_-10px_rgba(169,122,73,0.9)] hover:bg-[#a97a49]"
+            }`}
+          >
+            {isContactActive && (
+              <span className="absolute -bottom-[5px] left-1/2 size-[10px] -translate-x-1/2 rotate-45 rounded-[2px] bg-[#6b1b35]" aria-hidden="true" />
+            )}
+            <PhoneFilledIcon size={18} className="relative z-10 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
+            <span className="relative z-10">{NAV_CTA.label}</span>
           </a>
           <button
             type="button"
@@ -132,9 +144,11 @@ export function Navbar() {
                 href={NAV_CTA.href}
                 onClick={() => {
                   setOpen(false);
-                  setActive(NAVBAR.homeHref);
+                  setActive(NAV_CTA.href);
                 }}
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#c0925f] text-[15px] font-semibold text-white transition hover:bg-[#a97a49]"
+                className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg text-[15px] font-semibold text-white transition ${
+                  isContactActive ? "bg-[#6b1b35] hover:bg-[#561529]" : "bg-[#c0925f] hover:bg-[#a97a49]"
+                }`}
               >
                 <PhoneFilledIcon size={16} />
                 {NAV_CTA.label}

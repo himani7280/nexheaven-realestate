@@ -1,15 +1,13 @@
 import { FaqList } from "@/components/FaqSection";
-import { Footer } from "@/components/Footer";
 import { FramedPhoto } from "@/components/FramedPhoto";
 import { ContactForm } from "@/components/Forms";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { HomeHero } from "@/components/HomeHero";
-import { Float, DrawLine, Reveal, ScrollProgress, Stagger, StaggerItem } from "@/components/Motion";
-import { Navbar } from "@/components/Navbar";
+import { Float, DrawLine, Reveal, Stagger, StaggerItem } from "@/components/Motion";
 import { PropertyCard, ServiceCard } from "@/components/Cards";
 import { SectionHeading } from "@/components/SectionHeading";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
-import { contactHref, FONTS_HREF, HOME, IMG, LAYOUT } from "@/data/data";
+import { contactHref, HOME, IMG, LAYOUT } from "@/data/data";
 import { NamedIcon, QuestionBubblesIcon } from "@/lib/icons";
 
 const { about, properties, services, gallery, testimonials, contact, faqs } = HOME;
@@ -20,11 +18,7 @@ const CONTAINER = LAYOUT.container;
 export default function Home() {
   return (
     <>
-      <link rel="stylesheet" href={FONTS_HREF} precedence="default" />
-      <ScrollProgress />
-      <Navbar />
-      <main className="flex-1 pt-[76px] xl:pt-[88px]">
-        <HomeHero />
+      <HomeHero />
 
       {/* About */}
       <section id="about" className="overflow-hidden bg-white pt-10 pb-5 sm:pt-12 sm:pb-6 md:pt-14 md:pb-7 lg:pt-16 lg:pb-8 xl:pt-20 xl:pb-10">
@@ -198,8 +192,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      </main>
-      <Footer />
     </>
   );
 }

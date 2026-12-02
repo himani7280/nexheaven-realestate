@@ -2,6 +2,7 @@ import { BRAND, contactHref, FOOTER } from "@/data/data";
 import { ChevronRightIcon, FacebookIcon, InstagramIcon, LinkedinIcon, NamedIcon, YoutubeIcon } from "@/lib/icons";
 import { Logo } from "./Logo";
 import { Reveal } from "./Motion";
+import { ScrollToTop } from "./ScrollToTop";
 
 const SOCIAL_ICONS = { facebook: FacebookIcon, instagram: InstagramIcon, linkedin: LinkedinIcon, youtube: YoutubeIcon } as const;
 
@@ -91,7 +92,26 @@ export function Footer() {
           <path d="M0 64C90 60 220 40 330 0V64z" fill="#c0925f" />
           <path d="M0 64C110 62 230 48 330 14V64z" fill="#6b1b35" />
         </svg>
-        <div className="mx-auto w-full max-w-[1440px] px-4 py-5 text-center text-[15px] text-white sm:px-6 lg:px-8">{FOOTER.copyright}</div>
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between gap-3 px-4 py-4 text-center text-[14.5px] text-white sm:flex-row sm:px-6 sm:py-4 sm:text-left sm:text-[15px] lg:px-8">
+          <p>
+            {FOOTER.copyright.endsWith(FOOTER.poweredBy) ? (
+              <>
+                {FOOTER.copyright.slice(0, -FOOTER.poweredBy.length)}
+                <a
+                  href={FOOTER.poweredByHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#e6be8a] underline decoration-[#c0925f]/60 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+                >
+                  {FOOTER.poweredBy}
+                </a>
+              </>
+            ) : (
+              FOOTER.copyright
+            )}
+          </p>
+          <ScrollToTop href={FOOTER.scrollTopHref} label={FOOTER.scrollTopLabel} />
+        </div>
       </div>
     </footer>
   );

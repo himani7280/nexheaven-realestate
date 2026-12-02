@@ -118,6 +118,8 @@
             "scrollTopHref": "#home",
             "scrollTopLabel": "Scroll to top",
             "copyright": "Copyright © 2026 NexHaven Real Estate. All Rights Reserved. | Powered by Lestow",
+            "poweredBy": "Lestow",
+            "poweredByHref": "https://lestow.com",
             "socials": [
               { "key": "facebook",  "label": "Facebook",  "href": "https://www.facebook.com" },
               { "key": "instagram", "label": "Instagram", "href": "https://www.instagram.com" },
